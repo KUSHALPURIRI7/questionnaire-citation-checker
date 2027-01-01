@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Questionnaire Citation Checker for Vendor Answers | CiteTrust</title>
+<meta name="description" content="Drop in a vendor's answered security questionnaire (XLSX or CSV) and see which answers cite evidence, which are uncited, empty or vague. Free, and your file never leaves your browser.">
+<link rel="canonical" href="https://kushalpuriri7.github.io/questionnaire-citation-checker/">
+<meta name="robots" content="index,follow">
+<meta name="author" content="Kushal Puri">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kushal Puri and CiteTrust">
+<meta property="og:title" content="Free Questionnaire Citation Checker for Vendor Answers">
+<meta property="og:description" content="Drop in a vendor's answered security questionnaire (XLSX or CSV) and see which answers cite evidence, which are uncited, empty or vague. Free, and your file never leaves your browser.">
+<meta property="og:url" content="https://kushalpuriri7.github.io/questionnaire-citation-checker/">
+<meta property="og:image" content="https://kushalpuriri7.github.io/questionnaire-citation-checker/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free Questionnaire Citation Checker: see which vendor answers cite evidence">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Questionnaire Citation Checker for Vendor Answers">
+<meta name="twitter:description" content="Drop in a vendor's answered security questionnaire (XLSX or CSV) and see which answers cite evidence, which are uncited, empty or vague. Free, and your file never leaves your browser.">
+<meta name="twitter:image" content="https://kushalpuriri7.github.io/questionnaire-citation-checker/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Questionnaire Citation Checker","url":"https://kushalpuriri7.github.io/questionnaire-citation-checker/","description":"Drop in a vendor's answered security questionnaire (XLSX or CSV) and see which answers cite evidence, which are uncited, empty or vague. Free, and your file never leaves your browser.","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Kushal Puri","url":"https://github.com/KUSHALPURIRI7"},"image":"https://kushalpuriri7.github.io/questionnaire-citation-checker/og.png"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does my file get uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Your file never leaves your browser. The spreadsheet is read and checked on your own device, and nothing is sent to a server."}},{"@type":"Question","name":"Which files can I check?","acceptedAnswer":{"@type":"Answer","text":"Excel workbooks (.xlsx or .xls) and CSV files. If a workbook has several sheets, the checker picks the one that looks like the questionnaire, and you can switch sheets."}},{"@type":"Question","name":"How are the columns found?","acceptedAnswer":{"@type":"Answer","text":"The checker looks for header names such as Question, Vendor Answer, Response, Evidence/Citation, Source or Reference. If it cannot find them, or picks the wrong ones, you can choose the header row and each column yourself."}},{"@type":"Question","name":"What do the statuses mean?","acceptedAnswer":{"@type":"Answer","text":"Cited means the answer has a citation or evidence entry. Uncited means the answer has no citation. Empty answer means the answer cell is blank. Vague answer means the answer gives no detail, for example only \"Yes\" or \"N/A\" without a reason."}},{"@type":"Question","name":"Is this an audit or a compliance decision?","acceptedAnswer":{"@type":"Answer","text":"No. It is a quick screening aid based on simple rules. It checks whether a citation is present and whether an answer is very short; it does not verify that a cited document exists or says what the vendor claims."}},{"@type":"Question","name":"What can I export?","acceptedAnswer":{"@type":"Answer","text":"You can download a CSV report of the flagged rows (uncited, vague and empty answers) or of every row, with the status and reason for each."}}]}]}</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#checker">Skip to the checker</a>
+<div class="topbar"><div class="wrap"><a href="https://kushalpuriri7.github.io/">Kushal Puri and CiteTrust resources</a><a href="https://kushalpuriri7.github.io/vendor-questionnaire-builder/">Questionnaire builder for buyers &rarr;</a></div></div>
+<header class="hero"><div class="wrap">
+<h1>Free Questionnaire Citation Checker</h1>
+<p>Reviewing a vendor's answered security questionnaire? Drop the file here to see which answers cite a policy or document, and which are uncited, empty or too vague to rely on.</p>
+<ul class="badges"><li>Your file never leaves your browser</li><li>Free, no signup</li><li>XLSX, XLS and CSV</li></ul>
+</div></header>
+<main class="wrap">
+<section class="panel" id="checker" aria-labelledby="upload-title">
+<h2 id="upload-title">Upload the vendor's answers</h2>
+<p class="lead"><strong>Your file never leaves your browser.</strong> It is read and checked on your device only.</p>
+<div class="drop" id="drop">
+<p><strong>Drag and drop an XLSX or CSV file here</strong></p>
+<p class="note">or</p>
+<p><label class="btn btn-primary" for="file">Choose a file</label><input type="file" id="file" accept=".xlsx,.xlsm,.xls,.csv,.tsv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" class="vh"></p>
+<p class="note">Expected columns: Question, Vendor Answer and Evidence/Citation. Other common names are detected too.</p>
+</div>
+<p class="err" id="error" role="alert" hidden></p>
+<noscript><p>This checker needs JavaScript to read the file. Everything still runs locally in your browser.</p></noscript>
+</section>
+
+<section class="panel" id="results" aria-labelledby="results-title" hidden>
+<h2 id="results-title">Results</h2>
+<p class="note" id="file-info"></p>
+<p id="detect-note"></p>
+<details id="mapping">
+<summary><strong>Column mapping</strong> (change if the columns were detected wrongly)</summary>
+<div class="map-grid" style="margin-top:12px">
+<label class="field" id="sheet-wrap" hidden>Sheet<select id="sheet"></select></label>
+<label class="field">Header row<select id="header-row"></select></label>
+<label class="field">ID column (optional)<select id="col-id"></select></label>
+<label class="field">Question column<select id="col-question"></select></label>
+<label class="field">Answer column<select id="col-answer"></select></label>
+<label class="field">Citation column<select id="col-citation"></select></label>
+</div>
+</details>
+<p class="err" id="map-needed" hidden>Please choose the question and answer columns in the column mapping above.</p>
+<div id="output">
+<div class="stats">
+<div class="stat big"><b id="stat-pct">0%</b><span>of questions have a citation</span></div>
+<div class="stat"><b id="stat-total">0</b><span>questions</span></div>
+<div class="stat"><b id="stat-cited">0</b><span>cited</span></div>
+<div class="stat"><b id="stat-uncited">0</b><span>uncited</span></div>
+<div class="stat"><b id="stat-vague">0</b><span>vague answers</span></div>
+<div class="stat"><b id="stat-empty">0</b><span>empty answers</span></div>
+</div>
+<div class="bar" aria-hidden="true"><div id="bar" style="width:0"></div></div>
+<p class="note" id="stat-note"></p>
+<div class="btn-row"><button type="button" class="btn btn-primary" id="dl-flagged">Download flagged report (CSV)</button><button type="button" class="btn" id="dl-all">Download full report (CSV)</button><button type="button" class="btn" id="reset">Check another file</button></div>
+<div class="filters" role="group" aria-label="Filter rows by status">
+<button type="button" class="btn btn-small" data-filter="all" aria-pressed="true">All (<span id="n-all">0</span>)</button>
+<button type="button" class="btn btn-small" data-filter="flagged" aria-pressed="false">Flagged (<span id="n-flagged">0</span>)</button>
+<button type="button" class="btn btn-small" data-filter="cited" aria-pressed="false">Cited</button>
+<button type="button" class="btn btn-small" data-filter="uncited" aria-pressed="false">Uncited</button>
+<button type="button" class="btn btn-small" data-filter="vague" aria-pressed="false">Vague</button>
+<button type="button" class="btn btn-small" data-filter="empty" aria-pressed="false">Empty</button>
+</div>
+<div class="preview-wrap" tabindex="0" role="region" aria-label="Checked answers">
+<table><thead><tr><th scope="col">Row</th><th scope="col">ID</th><th scope="col">Question</th><th scope="col">Vendor Answer</th><th scope="col">Evidence/Citation</th><th scope="col">Status</th></tr></thead><tbody id="tbody"></tbody></table>
+</div>
+<p class="note" style="margin-top:10px">Screening aid only: the checker looks at whether a citation is present and whether an answer is very short. It does not verify that a cited document exists or supports the answer.</p>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="how">
+<h2 id="how">How to use it</h2>
+<ol><li>Drop the vendor's answered questionnaire (XLSX or CSV) into the box above.</li><li>Check that the question, answer and citation columns were detected, and adjust the mapping if needed.</li><li>Review the flagged rows: uncited answers, vague answers and empty answers.</li><li>Download the flagged report and send it back to the vendor with a request for evidence.</li></ol>
+<p>Need to create the questionnaire first? Use the free <a href="https://kushalpuriri7.github.io/vendor-questionnaire-builder/">Vendor Security Questionnaire Builder</a>.</p>
+</section>
+
+<section class="panel faq" aria-labelledby="faq-title">
+<h2 id="faq-title">FAQ</h2>
+<details><summary>Does my file get uploaded?</summary><p>No. Your file never leaves your browser. The spreadsheet is read and checked on your own device, and nothing is sent to a server.</p></details>
+<details><summary>Which files can I check?</summary><p>Excel workbooks (.xlsx or .xls) and CSV files. If a workbook has several sheets, the checker picks the one that looks like the questionnaire, and you can switch sheets.</p></details>
+<details><summary>How are the columns found?</summary><p>The checker looks for header names such as Question, Vendor Answer, Response, Evidence/Citation, Source or Reference. If it cannot find them, or picks the wrong ones, you can choose the header row and each column yourself.</p></details>
+<details><summary>What do the statuses mean?</summary><p>Cited means the answer has a citation or evidence entry. Uncited means the answer has no citation. Empty answer means the answer cell is blank. Vague answer means the answer gives no detail, for example only &quot;Yes&quot; or &quot;N/A&quot; without a reason.</p></details>
+<details><summary>Is this an audit or a compliance decision?</summary><p>No. It is a quick screening aid based on simple rules. It checks whether a citation is present and whether an answer is very short; it does not verify that a cited document exists or says what the vendor claims.</p></details>
+<details><summary>What can I export?</summary><p>You can download a CSV report of the flagged rows (uncited, vague and empty answers) or of every row, with the status and reason for each.</p></details>
+</section>
+</main>
+<footer class="site wrap">
+<p>Vendors: draft cited answers from your own policies with <a href="https://citetrust-app.cloud.run">CiteTrust</a>.</p>
+<p>Free tool by <a href="https://github.com/KUSHALPURIRI7">Kushal Puri</a>. More free resources: <a href="https://kushalpuriri7.github.io/">kushalpuriri7.github.io</a> &middot; <a href="https://github.com/KUSHALPURIRI7/questionnaire-citation-checker">Source on GitHub</a></p>
+</footer>
+<script src="vendor/xlsx.mini.min.js" defer></script>
+<script src="core.js" defer></script>
+<script src="app.js" defer></script>
+<script src="table-labels.js" defer></script>
+</body>
+</html>

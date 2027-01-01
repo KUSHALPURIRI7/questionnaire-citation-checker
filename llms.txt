@@ -1,0 +1,11 @@
+# Free Questionnaire Citation Checker
+
+> A free browser tool for buyers reviewing a vendor's answered security questionnaire. Drop an XLSX or CSV file to see, row by row, whether each answer is cited, uncited, empty or vague, with the percentage of answers that carry a citation, and export a flagged CSV report.
+
+URL: https://kushalpuriri7.github.io/questionnaire-citation-checker/
+
+- Your file never leaves your browser: the file is read and checked on the user's own device.
+- Detects question, answer and citation columns automatically, with manual column mapping as a fallback.
+- A screening aid based on simple rules, not an audit: it does not verify that a cited document exists or supports the answer.
+- Companion tool: [Vendor Security Questionnaire Builder](https://kushalpuriri7.github.io/vendor-questionnaire-builder/).
+- Published by Kushal Puri, founder of CiteTrust (https://citetrust-app.cloud.run).

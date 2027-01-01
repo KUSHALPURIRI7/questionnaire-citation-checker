@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kushalpuriri7.github.io/questionnaire-citation-checker/sitemap.xml
